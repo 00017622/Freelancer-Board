@@ -1,14 +1,11 @@
 from django.contrib import admin
 from .models import Category, Job, Application, Region
 
-
-# ================= CATEGORY / REGION =================
-
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("id", "name")          # show id & name
-    search_fields = ("name",)              # search by name
-    ordering = ("name",)                   # order alphabetically
+    list_display = ("id", "name")
+    search_fields = ("name",)
+    ordering = ("name",)
 
 
 @admin.register(Region)
@@ -17,11 +14,7 @@ class RegionAdmin(admin.ModelAdmin):
     search_fields = ("name",)
     ordering = ("name",)
 
-
-# ================= JOB (ADVANCED) =================
-
 class ApplicationInline(admin.TabularInline):
-    """Show job applications inside job page"""
     model = Application
     extra = 0
     readonly_fields = ("freelancer", "cover_letter", "file", "status", "created_at")
@@ -33,7 +26,7 @@ class JobAdmin(admin.ModelAdmin):
     list_filter = ("category", "region", "job_type", "experience", "work_format")
     search_fields = ("title", "description", "created_by__username")
     readonly_fields = ("created_at",)
-    date_hierarchy = "created_at"  # filter by months/years
+    date_hierarchy = "created_at"
     autocomplete_fields = ("category", "region")
     inlines = [ApplicationInline]
 
@@ -46,11 +39,7 @@ class JobAdmin(admin.ModelAdmin):
     )
 
     def get_queryset(self, request):
-        """Optimize: select related to reduce queries"""
         return super().get_queryset(request).select_related("category", "region", "created_by")
-
-
-# ================= APPLICATION (ADVANCED) =================
 
 @admin.register(Application)
 class ApplicationAdmin(admin.ModelAdmin):
