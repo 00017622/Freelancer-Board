@@ -1,0 +1,57 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Employer Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width: 650px;">
+    <div class="card shadow-sm p-4">
+        
+        <!-- 🏢 Form Header -->
+        <h4 class="fw-bold mb-3 text-center">
+            {% if form.instance.pk %}
+                <i class="bi bi-pencil-square me-2"></i>Edit Employer Profile
+            {% else %}
+                <i class="bi bi-person-plus-fill me-2"></i>Create Employer Profile
+            {% endif %}
+        </h4>
+
+        <!-- 📝 Form -->
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Company Field -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold"><i class="bi bi-building me-1"></i>Company</label>
+                {{ form.company }}
+                {% if form.company.errors %}
+                    <div class="text-danger small">{{ form.company.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Position Field -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold"><i class="bi bi-briefcase me-1"></i>Position</label>
+                {{ form.position }}
+                {% if form.position.errors %}
+                    <div class="text-danger small">{{ form.position.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                    {% if form.instance.pk %}
+                        <i class="bi bi-check2-circle me-1"></i>Save Changes
+                    {% else %}
+                        <i class="bi bi-floppy2-fill me-1"></i>Create Profile
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

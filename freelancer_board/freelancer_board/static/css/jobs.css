@@ -1,0 +1,127 @@
+/* ==== Job listing styles ==== */
+.category-badge {
+    text-decoration: none !important;
+    font-size: 14px;
+    padding: 12px 15px !important;
+    margin-bottom: 6px;
+}
+.category-badge:hover {
+    text-decoration: none !important;
+}
+
+.sidebar-box {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    font-size: 14px;
+}
+
+.job-card {
+    border-radius: 18px;
+    border: 1px solid #eee !important;
+    transition: 0.2s;
+}
+.job-card:hover {
+    border-color: #007bff !important;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.search-input {
+    height: 42px;
+    padding-left: 45px !important;
+    font-size: 16px;
+    border-radius: 10px;
+}
+.search-input::placeholder {
+    font-size: 16px;
+    color: #b3b3b3;
+}
+
+.search-wrapper {
+    position: relative;
+}
+.search-wrapper .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #888;
+    pointer-events: none;
+}
+
+.job-badge {
+    padding: 7px 12px !important;
+    font-size: 14px;
+    border-radius: 12px !important;
+    font-weight: 500;
+    margin-right: 6px;
+    margin-bottom: 6px;
+}
+
+/* Company & Region */
+.job-meta {
+    font-size: 16px !important;
+    font-weight: 500;
+    color: #555 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-flex {
+        flex-direction: column;
+    }
+    .apply-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+.job-header {
+    border-radius: 15px;
+    padding: 25px;
+}
+.job-small {
+    font-size: 15px;
+}
+.badge-custom {
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+}
+.apply-btn {
+    font-size: 16px;
+    padding: 10px 22px;
+}
+.similar-card {
+    border-radius: 12px;
+    transition: .2s;
+}
+.similar-card:hover {
+    box-shadow: 0px 3px 7px rgba(0,0,0,0.07);
+}
+
+    .apply-card {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+    .apply-header-icon {
+        font-size: 24px;
+    }
+    .apply-label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    .apply-container {
+        max-width: 700px;
+    }
+    .apply-btn {
+        width: 200px !important;       /* Smaller button */
+        font-size: 16px;
+    }

@@ -1,0 +1,44 @@
+{% extends 'base/base.html' %}
+{% block title %}Apply to Job{% endblock %}
+
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/jobs.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 apply-container">
+    <div class="card shadow-lg">
+
+        <!-- Header (no blue bg now) -->
+        <div class="card-header text-center bg-white border-bottom">
+            <h4 class="mt-2 mb-2">Apply to: <strong>{{ job.title }}</strong></h4>
+        </div>
+
+        <div class="card-body">
+          <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Cover Letter:</label>
+                    <textarea name="cover_letter" class="form-control" rows="6"
+                              placeholder="Write a short message to the employer..."></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Attach Resume/Portfolio (PDF, DOCX, etc.):</label>
+                    <input type="file" name="file" class="form-control">
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary apply-btn">
+                        Send Application
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

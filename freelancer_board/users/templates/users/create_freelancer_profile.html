@@ -1,0 +1,17 @@
+{% extends 'base/base.html' %}
+{% block title %}Create Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 650px;">
+    <div class="card shadow p-4">
+        <h4 class="text-center mb-3">🧑‍💻 Create Your Freelancer Profile</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="btn btn-success w-100 mt-3">Save Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

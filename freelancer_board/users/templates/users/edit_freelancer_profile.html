@@ -1,0 +1,17 @@
+{% extends 'base/base.html' %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 650px;">
+    <div class="card shadow p-4">
+        <h4 class="text-center mb-3">🔧 Edit Your Profile</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="btn btn-primary w-100 mt-3">Update Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

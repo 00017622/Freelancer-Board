@@ -1,0 +1,133 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/jobs.css' %}">
+{% endblock %}
+
+
+{% block title %}{{ job.title }}{% endblock %}
+
+{% block content %}
+
+</style>
+
+<div class="container my-5" style="max-width: 1150px;">
+
+    <!-- Main Job Block -->
+    <div class="row">
+        <div class="col-md-8">
+
+            <div class="border job-header bg-white shadow-sm">
+
+                <h3 class="fw-bold">{{ job.title }}</h3>
+
+                <p class="mt-2 mb-0">
+                    <strong>{{ job.budget }} $</strong> — {{ job.get_pay_period_display }}
+                </p>
+
+                <div class="mt-2">
+
+                <span class="badge bg-light text-muted border job-badge">
+            {{ job.category.name }}
+        </span>
+
+    <span class="badge bg-light border text-muted job-badge">
+        {{ job.get_job_type_display }}
+    </span>
+
+    <span class="badge bg-light border text-muted job-badge">
+        {{ job.get_experience_display }}
+    </span>
+
+    <span class="badge bg-light border text-muted job-badge">
+            {{ job.get_work_format_display }}
+    </span>
+                </div>
+
+                   <div class="job-meta mt-2">
+    {% if job.created_by.employerprofile and job.created_by.employerprofile.company %}
+         {{ job.created_by.employerprofile.company.name }}
+    {% else %}
+         {{ job.created_by.username }}
+    {% endif %}
+</div>
+
+ <div class="job-meta mt-2">
+   {{ job.region.name }}
+</div>
+
+                <!-- Apply Button -->
+              {% if user.is_authenticated and user.role == 'freelancer' %}
+    {% if already_applied %}
+        <div class="alert alert-warning mt-4 d-flex align-items-center" style="border-radius: 12px;">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            You have already applied to this job.
+        </div>
+    {% else %}
+         <a href="{% url 'apply_to_job' job.id %}" class="btn btn-primary apply-btn me-2">
+                        Apply for work
+                    </a>
+    {% endif %}
+{% endif %}
+            </div>
+
+          <div class="mt-4 p-4 bg-white border shadow-sm" style="border-radius: 20px;">
+    <h5 class="fw-bold mb-3">Description</h5>
+    <p>{{ job.description|linebreaks }}</p>
+</div>
+
+        </div>
+
+        <!-- Sidebar: Similar Jobs -->
+        <div class="col-md-4">
+
+            <h5 class="fw-bold mt-2 mb-3">These vacancies may be suitable for you</h5>
+           {% for s in similar_jobs %}
+<a href="{% url 'job_detail' s.id %}" class="text-decoration-none text-dark">
+<div class="card job-card p-3 shadow-sm mb-3">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between">
+        <div>
+            <!-- 🏷 Title -->
+            <h6 class="fw-bold mb-1">{{ s.title }}</h6>
+
+            <!-- 💰 Budget + Pay Period -->
+            <div class="text-dark">
+                <strong>{{ s.budget }} $</strong> — {{ s.get_pay_period_display }}
+            </div>
+
+            <!-- 🧾 Category + Type + Experience + Format -->
+            <div class="mt-2">
+                {% if s.category %}
+                    <span class="badge bg-light text-muted border job-badge">{{ s.category.name }}</span>
+                {% endif %}
+                <span class="badge bg-light border text-muted job-badge">{{ s.get_job_type_display }}</span>
+                <span class="badge bg-light border text-muted job-badge">{{ s.get_experience_display }}</span>
+                <span class="badge bg-light border text-muted job-badge">{{ s.get_work_format_display }}</span>
+            </div>
+
+            <!-- 🏢 Company -->
+            <div class="job-meta mt-2">
+                {% if s.created_by.employerprofile and s.created_by.employerprofile.company %}
+                    {{ s.created_by.employerprofile.company.name }}
+                {% else %}
+                    {{ s.created_by.username }}
+                {% endif %}
+            </div>
+
+            <!-- 🌍 Region -->
+            <div class="job-meta mt-2">
+                {% if s.region %}{{ s.region.name }}{% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+</a>
+{% endfor %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}
